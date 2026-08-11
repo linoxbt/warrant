@@ -1,0 +1,8 @@
+{
+  "members": [
+    "threshold_policy_v1",
+    "policy_registry",
+    "eligibility_policy_v1",
+    "scoring_policy_v1"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "warrant",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "contracts:build": "bash scripts/build_contracts.sh",
+    "seed": "bash scripts/seed_demo_policy.sh",
+    "stack:up": "bash scripts/dev-up.sh",
+    "stack:down": "bash scripts/dev-down.sh"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^5.7.0"
+  }
+}
