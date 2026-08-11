@@ -55,6 +55,12 @@ pnpm stack:up            # boots prover-service + both frontends
 
 Requires the `leo` CLI (`cargo install leo-lang`) and outbound internet access — `leo execute` fetches the current consensus version and `global_state_root` from a live Aleo endpoint even for local, non-broadcast proving (see `docs/leo-syntax-notes.md`).
 
+## Deploying
+
+`apps/decision-console` and `apps/auditor-portal` each have a `netlify.toml` and deploy as standard Next.js sites — set that app's directory as the "Package directory" in Netlify's monorepo settings and leave "Base directory" unset so `pnpm install` still resolves the workspace correctly.
+
+**`apps/prover-service` cannot run on Netlify.** It shells out to the `leo` CLI and each proof takes 20-55s — well past Netlify Functions' execution limits, and there's no way to install the `leo` binary in that environment. Deploy it separately (a VPS, Railway, Fly.io — anywhere that can run a persistent Node process with the Leo CLI installed), then set `NEXT_PUBLIC_PROVER_SERVICE_URL` in each Netlify site's environment variables to point at it. Without that, the deployed frontends default to `http://localhost:4101` and won't be able to reach a prover.
+
 ## Privacy claim, precisely stated
 
 Private applicant data (income, jurisdiction code, scoring factors) is sent only to `localhost` (the `prover-service` process on the same machine) — never to a remote server, never to the chain, never logged. Proof generation happens via a local Leo CLI subprocess, not in-browser WASM, so the precise claim is "never leaves this machine," not "never leaves the browser tab."

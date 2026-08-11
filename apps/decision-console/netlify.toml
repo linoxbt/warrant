@@ -1,0 +1,21 @@
+# Deploy this app with Netlify's "Package directory" set to apps/decision-console
+# (Site settings -> Build & deploy -> Monorepo). Leave "Base directory" unset so
+# `pnpm install` still runs at the true repo root, where the pnpm workspace lives —
+# @warrant/shared won't resolve otherwise. Paths below are relative to this file's
+# own directory (apps/decision-console), which is how Netlify's monorepo support
+# resolves package-local netlify.toml files.
+#
+# Required environment variable (set in the Netlify UI, not here):
+#   NEXT_PUBLIC_PROVER_SERVICE_URL — the deployed apps/prover-service URL.
+#   prover-service cannot run on Netlify itself: it shells out to the `leo` CLI
+#   and each proof takes 20-55s, well past Netlify Functions' execution limits,
+#   and there's no way to install the `leo` binary in that environment. Deploy
+#   it separately (a VPS, Railway, Fly.io — anywhere that can run a persistent
+#   Node process with the Leo CLI installed) and point this var at it.
+
+[build]
+command = "pnpm run build"
+publish = ".next"
+
+[[plugins]]
+package = "@netlify/plugin-nextjs"
