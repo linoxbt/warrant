@@ -23,11 +23,14 @@ RUN cargo install leo-lang@4.4.1
 # ---- Stage 2: runtime -------------------------------------------------------
 # Must be glibc-based (not Alpine/musl) — the compiled leo binary dynamically
 # links libssl.so.3/libcrypto.so.3/libstdc++.so.6 (confirmed via `ldd`).
-# node:20-bookworm-slim doesn't ship libssl3 by default (Node's own build
+# node:*-bookworm-slim doesn't ship libssl3 by default (Node's own build
 # doesn't need it), so `leo` fails at runtime with "libssl.so.3: cannot open
 # shared object file" unless it's installed explicitly. ca-certificates is
 # needed too — leo execute makes outbound HTTPS calls to a live Aleo endpoint.
-FROM node:20-bookworm-slim
+# Node 22+ is required, not just recommended: pnpm@11.9.0 (pinned in the root
+# package.json) imports the `node:sqlite` built-in, which doesn't exist before
+# Node 22.5 — `pnpm install` fails outright on node:20 with ERR_UNKNOWN_BUILTIN_MODULE.
+FROM node:22-bookworm-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libssl3 ca-certificates \
@@ -42,9 +45,9 @@ WORKDIR /app
 
 # Full workspace, not a cherry-picked subset: `pnpm install --frozen-lockfile`
 # validates every workspace member declared in pnpm-workspace.yaml against
-# pnpm-lock.yaml, so apps/decision-console and apps/auditor-portal need to be
-# present even though this image never runs them — .dockerignore still keeps
-# node_modules/.next/.turbo/.git out of the build context.
+# pnpm-lock.yaml, so apps/console needs to be present even though this image
+# never runs it — .dockerignore still keeps node_modules/.next/.turbo/.git
+# out of the build context.
 COPY . .
 RUN pnpm install --frozen-lockfile
 
