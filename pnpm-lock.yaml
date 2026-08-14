@@ -15,53 +15,7 @@ importers:
         specifier: ^5.7.0
         version: 5.9.3
 
-  apps/auditor-portal:
-    dependencies:
-      '@warrant/shared':
-        specifier: workspace:*
-        version: link:../../packages/shared
-      clsx:
-        specifier: ^2.1.1
-        version: 2.1.1
-      framer-motion:
-        specifier: ^11.15.0
-        version: 11.18.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      next:
-        specifier: ^15.1.0
-        version: 15.5.23(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      react:
-        specifier: ^19.0.0
-        version: 19.2.8
-      react-dom:
-        specifier: ^19.0.0
-        version: 19.2.8(react@19.2.8)
-    devDependencies:
-      '@netlify/plugin-nextjs':
-        specifier: ^5.13.5
-        version: 5.15.13
-      '@types/node':
-        specifier: ^22.10.0
-        version: 22.20.1
-      '@types/react':
-        specifier: ^19.0.2
-        version: 19.2.18
-      '@types/react-dom':
-        specifier: ^19.0.2
-        version: 19.2.4(@types/react@19.2.18)
-      autoprefixer:
-        specifier: ^10.4.20
-        version: 10.5.4(postcss@8.5.26)
-      postcss:
-        specifier: ^8.4.49
-        version: 8.5.26
-      tailwindcss:
-        specifier: ^3.4.17
-        version: 3.4.19(tsx@4.23.12)
-      typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
-
-  apps/decision-console:
+  apps/console:
     dependencies:
       '@warrant/shared':
         specifier: workspace:*

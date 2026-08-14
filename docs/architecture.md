@@ -9,12 +9,12 @@ Warrant has four moving pieces:
 1. **Leo circuits** (`contracts/`) — the actual zero-knowledge programs. Compiled and proved by the real `leo` CLI (v4.4.1), not simulated.
 2. **`@warrant/sdk`** (`packages/sdk`) — a Node/TypeScript library that shells out to `leo`, manages the local policy/record store, and implements structural verification.
 3. **`prover-service`** (`apps/prover-service`) — a thin Express HTTP wrapper around the SDK. The only process that ever receives private applicant data, and only over `localhost`.
-4. **Two Next.js frontends** — `decision-console` (operator-facing: enter private input, get a proof) and `auditor-portal` (auditor-facing: verify a published record, no private data involved).
+4. **One Next.js frontend** (`apps/console`) — serves both the operator flow (`/`, `/policies/[policyId]/prove`: enter private input, get a proof) and the auditor flow (`/verify`, `/records/[recordId]`: verify a published record, no private data involved), behind a shared nav.
 
 ```
 ┌─────────────────┐        ┌──────────────────────┐        ┌──────────────────┐
-│ decision-console │──POST──▶     prover-service    │──spawn──▶     leo CLI      │
-│ (operator UI)    │ /prove │  (Express, localhost) │ execute│ (real ZK proof)  │
+│  console         │──POST──▶     prover-service    │──spawn──▶     leo CLI      │
+│  (operator flow) │ /prove │  (Express, localhost) │ execute│ (real ZK proof)  │
 └─────────────────┘        └──────────┬───────────┘        └──────────────────┘
                                        │ writes
                                        ▼
@@ -23,8 +23,8 @@ Warrant has four moving pieces:
                                        ▲
                                        │ reads
 ┌─────────────────┐        ┌──────────┴───────────┐
-│  auditor-portal  │──GET───▶     prover-service    │
-│ (auditor UI)     │/verify │   verify(recordId)    │
+│  console         │──GET───▶     prover-service    │
+│  (auditor flow)  │/verify │   verify(recordId)    │
 └─────────────────┘        └───────────────────────┘
 ```
 
@@ -106,7 +106,7 @@ A ~80-line Express app (`apps/prover-service/src/server.ts`) with seven routes �
 
 ## 5. Deployment topology
 
-- **`decision-console`, `auditor-portal`** → Netlify, standard Next.js sites, each with its own `netlify.toml`.
+- **`console`** → Netlify, a standard Next.js site with its own `netlify.toml`.
 - **`prover-service`** → Railway, Docker-based (`railway.json` at repo root + `apps/prover-service/Dockerfile`), because it shells out to `leo` (no WASM path, no serverless-function-compatible runtime) and each proof takes 20–55s, past Netlify Functions' execution limit. The Dockerfile is a two-stage build — see the [README's Deploying section](../README.md#deploying) for the exact stages and the `libssl3` runtime dependency that isn't included by `node:*-bookworm-slim` by default.
 - The two deployment targets are wired together at the frontend's build/runtime via `NEXT_PUBLIC_PROVER_SERVICE_URL`.
 

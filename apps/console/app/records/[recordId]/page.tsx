@@ -39,7 +39,7 @@ export default function VerdictPage() {
   if (stage === "error" || !result) {
     return (
       <main className="mx-auto max-w-2xl px-6 py-16">
-        <Link href="/" className="text-sm text-slate-500 hover:text-signal-400">
+        <Link href="/verify" className="text-sm text-slate-500 hover:text-signal-400">
           ← Lookup
         </Link>
         <div className="mt-6 rounded-xl border border-alert-500/30 bg-alert-500/5 p-6 text-alert-400">
@@ -53,7 +53,7 @@ export default function VerdictPage() {
 
   return (
     <main className="mx-auto max-w-2xl px-6 py-16">
-      <Link href="/" className="text-sm text-slate-500 hover:text-signal-400">
+      <Link href="/verify" className="text-sm text-slate-500 hover:text-signal-400">
         ← Lookup another record
       </Link>
 

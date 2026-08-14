@@ -24,7 +24,7 @@ export default function RegistryPage() {
         transition={{ duration: 0.5 }}
         className="mb-12"
       >
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-signal-500">Decision Console</p>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-signal-500">Operator</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight text-white">Policy Registry</h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-400">
           Every certified policy below is fully public — the exact rule, its bounds, and its issuer are visible to

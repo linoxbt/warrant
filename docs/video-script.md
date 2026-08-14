@@ -10,7 +10,7 @@ For a recorded/voiceover submission video (distinct from [`demo-script.md`](demo
 
 ## 0:00–0:20 — Cold open: the problem
 
-**Screen**: title card or a blank browser tab, then cut to the decision-console policy grid (`/`).
+**Screen**: title card or a blank browser tab, then cut to the console's policy grid (`/`).
 
 **Voiceover**:
 > "When an AI system approves or denies a loan, a jurisdiction, a risk tier — the regulator doesn't need to know how the model thinks. They need to know one thing: was the certified rule actually followed, for this specific case? Today, proving that means handing over the applicant's private data. Warrant proves it without that."
@@ -35,10 +35,10 @@ For a recorded/voiceover submission video (distinct from [`demo-script.md`](demo
 
 ## 1:30–2:15 — Auditor verifies, then the tamper case
 
-**Screen**: switch to auditor-portal, paste the `record_id` into `/records/[recordId]`.
+**Screen**: click "Verify a Record" in the nav — same app, no reload to a different site — landing on `/verify`, then paste the `record_id`.
 
 **Voiceover**:
-> "On the auditor side — a completely separate app, no private data involved — I paste that record ID."
+> "On the auditor side of the same app — a completely separate flow, no private data involved — I paste that record ID."
 
 **Screen**: show the certified policy reference, the public decision outcome, the large COMPLIANT verdict, and the panel listing exactly which fields are public (policy_hash, declared_output, input_commitment, timestamp, the proof) versus what's explicitly absent (the income figure, any applicant identity).
 

@@ -14,14 +14,12 @@ start() {
 }
 
 start "prover-service" "$ROOT_DIR/apps/prover-service"
-start "decision-console" "$ROOT_DIR/apps/decision-console"
-start "auditor-portal" "$ROOT_DIR/apps/auditor-portal"
+start "console" "$ROOT_DIR/apps/console"
 
 echo
 echo "Warrant stack starting:"
-echo "  prover-service    -> http://localhost:4101"
-echo "  decision-console  -> http://localhost:4200"
-echo "  auditor-portal    -> http://localhost:4300"
+echo "  prover-service -> http://localhost:4101"
+echo "  console        -> http://localhost:4200"
 echo
 echo "Logs: $PID_DIR/*.log"
 echo "Stop with: pnpm stack:down"

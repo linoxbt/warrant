@@ -10,11 +10,11 @@ pnpm stack:up
 ```
 Confirm `curl http://localhost:4101/api/health` returns `{"ok":true}` before going on stage — `leo execute` needs outbound internet access even for local, non-broadcast proving (it fetches consensus version + state root from a live Aleo endpoint).
 
-## 1 — Registry (`decision-console`, `/`) — [20s]
+## 1 — Registry (`console`, `/`) — [20s]
 
 Show the certified policy grid — all three patterns are genuinely certified and live: **Loan Underwriting v1** (threshold), **Approved Jurisdiction v1** (eligibility), **Risk Tier v1** (scoring). Say: **"The policy itself is public — anyone can see the exact rule. Only the applicant's data is private."**
 
-## 2 — Live private input (`decision-console`, `/policies/loan-underwriting-v1/prove`) — [30s]
+## 2 — Live private input (`console`, `/policies/loan-underwriting-v1/prove`) — [30s]
 
 Type a live applicant income on stage — visibly, character by character. A live client-side pass/fail preview updates as you type, computed locally, before any proof exists. Say: **"This number never leaves this machine — not to a server, not to the chain."**
 
@@ -22,9 +22,9 @@ Type a live applicant income on stage — visibly, character by character. A liv
 
 Click "Load deny case" (pre-fills 18,000 — below the policy's $30,000 minimum) for dramatic effect, then "Generate Decision + Proof." The proving-time indicator shows real elapsed seconds against the actual `leo execute` call — not a fake spinner. Reveal DENIED. Publish the record, copy the `record_id`.
 
-## 4 — Auditor verifies (`auditor-portal`, `/records/[recordId]`) — [20s]
+## 4 — Auditor verifies (`console`, `/verify` → `/records/[recordId]`) — [20s]
 
-Paste the `record_id`. Show: certified policy referenced, public decision outcome, large COMPLIANT verdict, and the "no private data was transmitted" panel listing exactly which public fields exist (policy_hash, declared_output, input_commitment, timestamp, the proof itself) versus what's explicitly absent (the income figure, any applicant identity).
+Click "Verify a Record" in the nav (or go straight to `/verify`) — same app, same origin, different flow. Paste the `record_id`. Show: certified policy referenced, public decision outcome, large COMPLIANT verdict, and the "no private data was transmitted" panel listing exactly which public fields exist (policy_hash, declared_output, input_commitment, timestamp, the proof itself) versus what's explicitly absent (the income figure, any applicant identity).
 
 ## 5 — Tampered record fails — [20s]
 

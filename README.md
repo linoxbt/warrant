@@ -43,13 +43,15 @@ Policy Issuer ──certify──▶ Policy Registry (local JSON mirror; see not
                                    │
                      policy_hash + circuit reference
                                    ▼
-Decision System ──private input──▶ Decision Wrapper SDK ──▶ real local proof (leo execute)
-        (localhost only)                                            │
-                                                                      ▼
-                                                          Auditor Portal (verify only)
+console (/policies, /prove) ──private input──▶ Decision Wrapper SDK ──▶ real local proof (leo execute)
+        (localhost only)                                                        │
+                                                                                  ▼
+                                                          console (/verify, /records/[id]) — verify only
                                                      checks proof's program identity +
                                                      policy_hash against the registry
 ```
+
+One Next.js app (`apps/console`) serves both roles behind a shared nav — the operator flow (`/`, `/policies/[policyId]/prove`) and the auditor flow (`/verify`, `/records/[recordId]`) — since both talk to the same `prover-service` and neither needs a separately deployed origin.
 
 Composition between the registry and the three compliance circuits is **off-chain by design**: each circuit independently emits its `policy_hash` as a public output, and `verify()` checks that against what the registry certified for that policy — rather than relying on Leo's cross-program static-call/finalize-mapping features, which were the least-verified part of the toolchain for this build. This is also what makes the tamper-detection demo work: swapping in a real proof from the *wrong* circuit is caught because the proof's own `program`/`function` identity doesn't match what the policy requires — not because of a UI-level check.
 
@@ -75,8 +77,7 @@ Pattern B's Merkle tree uses an **order-independent pairwise combine** (`hash(mi
 | `packages/sdk` | `@warrant/sdk` — Decision Wrapper SDK: `getPolicy`, `proveCompliance`, `publishRecord`, `verify` |
 | `packages/shared` | Shared TS types, category/pattern catalog, demo preset constants |
 | `apps/prover-service` | Local Node/Express service that shells out to the `leo` CLI — the only process that ever touches private applicant data |
-| `apps/decision-console` | Operator console (Next.js 15 / React 19) — pick a certified policy, enter private input, get a decision + real proof |
-| `apps/auditor-portal` | Auditor console (Next.js 15 / React 19) — verify a compliance record against its certified policy, no private data required |
+| `apps/console` | The frontend (Next.js 15 / React 19) — operator flow (pick a certified policy, enter private input, get a decision + real proof) and auditor flow (verify a compliance record, no private data required), both in one app behind a shared nav |
 
 ## Running locally
 
@@ -86,12 +87,11 @@ Pattern B's Merkle tree uses an **order-independent pairwise combine** (`hash(mi
 pnpm install
 pnpm contracts:build   # leo build across all 4 Leo programs
 pnpm seed               # seeds 3 certified policies (one per pattern) + demo record fixtures
-pnpm stack:up            # boots prover-service + both frontends
+pnpm stack:up            # boots prover-service + console
 ```
 
 - prover-service: http://localhost:4101
-- decision-console: http://localhost:4200
-- auditor-portal: http://localhost:4300
+- console: http://localhost:4200 (`/` policy grid + prove flow, `/verify` + `/records/[id]` auditor flow)
 
 Stop the stack with `pnpm stack:down`. Other useful root scripts: `pnpm build` / `pnpm test` / `pnpm typecheck` / `pnpm lint` (all Turborepo tasks, run across every workspace member).
 
@@ -120,7 +120,7 @@ curl http://localhost:4101/api/health   # {"ok":true}
 
 ## Deploying
 
-`apps/decision-console` and `apps/auditor-portal` each have a `netlify.toml` and deploy as standard Next.js sites — set that app's directory as the "Package directory" in Netlify's monorepo settings and leave "Base directory" unset so `pnpm install` still resolves the workspace correctly.
+`apps/console` has a `netlify.toml` and deploys as a standard Next.js site — set `apps/console` as the "Package directory" in Netlify's monorepo settings and leave "Base directory" unset so `pnpm install` still resolves the workspace correctly.
 
 **`apps/prover-service` cannot run on Netlify.** It shells out to the `leo` CLI and each proof takes 20–55s — well past Netlify Functions' execution limits, and there's no way to install the `leo` binary in that environment. It deploys instead to **Railway**, via the Dockerfile-based build declared in `railway.json` at the repo root:
 
@@ -129,7 +129,7 @@ curl http://localhost:4101/api/health   # {"ok":true}
 - There's no `tsc`-compiled `dist/`: `@warrant/sdk`'s `package.json` `"main"` points at `./src/index.ts` directly, so the container runs the service via `tsx` rather than plain `node`.
 - Railway's healthcheck hits `/api/health`.
 
-Once deployed, set `NEXT_PUBLIC_PROVER_SERVICE_URL` in each Netlify site's environment variables to point at the Railway URL. Without that, the deployed frontends default to `http://localhost:4101` and won't be able to reach a prover.
+Once deployed, set `NEXT_PUBLIC_PROVER_SERVICE_URL` in the Netlify site's environment variables to point at the Railway URL. Without that, the deployed frontend defaults to `http://localhost:4101` and won't be able to reach a prover.
 
 ## Privacy claim, precisely stated
 

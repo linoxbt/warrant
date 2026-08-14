@@ -1,11 +1,11 @@
 {
-  "name": "@warrant/auditor-portal",
+  "name": "@warrant/console",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 4300",
+    "dev": "next dev -p 4200",
     "build": "next build",
-    "start": "next start -p 4300",
+    "start": "next start -p 4200",
     "typecheck": "tsc --noEmit",
     "lint": "next lint"
   },

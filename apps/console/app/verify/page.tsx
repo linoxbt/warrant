@@ -15,13 +15,13 @@ export default function LookupPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-6 py-16">
+    <main className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-2xl flex-col justify-center px-6 py-16">
       <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-signal-500">Auditor Portal</p>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-signal-500">Auditor</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight text-white">Verify a Compliance Record</h1>
         <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-400">
           Paste a record ID to check whether it complied with its certified policy — cryptographically verified,
-          with no applicant data ever transmitted to this portal.
+          with no applicant data ever transmitted here.
         </p>
       </motion.div>
 
