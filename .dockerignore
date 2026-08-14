@@ -1,0 +1,21 @@
+node_modules
+**/node_modules
+.next
+**/.next
+.turbo
+.git
+*.log
+tsconfig.tsbuildinfo
+**/tsconfig.tsbuildinfo
+
+# local secrets / env
+.env
+.env.local
+*.local.json
+
+# demo local state store
+packages/sdk/.local-store
+
+# Leo build artifacts — rebuilt in-container via `leo build` on first execute
+contracts/*/build
+contracts/*/outputs
