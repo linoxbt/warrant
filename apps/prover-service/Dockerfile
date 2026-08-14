@@ -23,7 +23,15 @@ RUN cargo install leo-lang@4.4.1
 # ---- Stage 2: runtime -------------------------------------------------------
 # Must be glibc-based (not Alpine/musl) — the compiled leo binary dynamically
 # links libssl.so.3/libcrypto.so.3/libstdc++.so.6 (confirmed via `ldd`).
+# node:20-bookworm-slim doesn't ship libssl3 by default (Node's own build
+# doesn't need it), so `leo` fails at runtime with "libssl.so.3: cannot open
+# shared object file" unless it's installed explicitly. ca-certificates is
+# needed too — leo execute makes outbound HTTPS calls to a live Aleo endpoint.
 FROM node:20-bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libssl3 ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 
 RUN corepack enable && corepack prepare pnpm@11.9.0 --activate
 
